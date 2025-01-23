@@ -8,11 +8,11 @@ EzyAPI adalah platform API yang mudah digunakan dengan pendekatan yang santai na
 ---
 
 ## 🚀 **Fitur**
-- [ ] **Endpoint Model AI**: Menyediakan rute spesifik untuk berbagai model AI, seperti:
-  - [ ] Claude-3-Haiku
-  - [ ] GPT-4o-Mini
-  - [ ] GPT-4o
-  - [ ] Gemini-1.5-Flash
+- [x] **Endpoint Model AI**: Menyediakan rute spesifik untuk berbagai model AI, seperti:
+  - [x] Claude-3-Haiku
+  - [x] GPT-4o-Mini
+  - [x] GPT-4o
+  - [x] Gemini-1.5-Flash
 - [ ] **Endpoint Download Universal**: Menyediakan berbagai tools untuk mengunduh konten dari berbagai platform sosial media, seperti:
   - [ ] Facebook
   - [ ] Instagram
@@ -31,7 +31,7 @@ EzyAPI adalah platform API yang mudah digunakan dengan pendekatan yang santai na
 
 ## 🛠️ **Teknologi yang Digunakan**
 ### **Frontend**
-- **Next.js 14.2.21**  
+- **Next.js 14**  
 - **Typescript**  
 - **TailwindCSS**  
 
@@ -55,21 +55,6 @@ https://api.sideid.tech/api/v1/
 - GPT-4o-Mini: `/v1/ai/gpt-4o-mini`
 - GPT-4o: `/v1/ai/gpt-4o`
 - Gemini-1.5-Flash: `/v1/ai/gemini-1.5-flash`
-
-### Contoh Permintaan:
-```bash
-curl -X POST https://api.sideid.tech/api/v1/ai/claude-3-haiku \
-  -H "Content-Type: application/json" \
-  -d '{"prompt": "Tuliskan haiku tentang langit"}'
-```
-
-### Contoh Respon:
-```json
-{
-  "model": "claude-3-haiku",
-  "result": "Langit biru terang,\nAwan menari berbisik,\nMalam sabar menanti."
-}
-```
 
 ---
 
