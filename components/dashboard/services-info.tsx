@@ -65,7 +65,7 @@ export const ServicesInfo = () => {
                 </SelectTrigger>
                 <SelectContent className='border-0 rounded-md shadow-xl bg-gray-800 text-white'>
                   <SelectItem value='main' className='p-2 hover:bg-gray-700'>
-                    https://api.sideid.tech - Main Server
+                    https://api.side.my.id - Main Server
                   </SelectItem>
                   <SelectItem
                     value='backup'
