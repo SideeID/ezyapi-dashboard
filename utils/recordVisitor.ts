@@ -3,13 +3,13 @@ export const recordVisitor = async (): Promise<void> => {
     if (typeof window === 'undefined') return;
 
     const userId = crypto.randomUUID();
-    
-    const response = await fetch('https://api.sideid.tech/v1/stats/record', {
+
+    const response = await fetch('https://api.side.my.id/v1/stats/record', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      credentials: 'include', 
+      credentials: 'include',
       body: JSON.stringify({
         userId,
         firstVisit: new Date().toISOString(),
@@ -21,7 +21,11 @@ export const recordVisitor = async (): Promise<void> => {
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      throw new Error(`Failed to record visitor: ${response.status} - ${JSON.stringify(errorData)}`);
+      throw new Error(
+        `Failed to record visitor: ${response.status} - ${JSON.stringify(
+          errorData,
+        )}`,
+      );
     }
 
     // const data = await response.json();
