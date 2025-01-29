@@ -1,13 +1,15 @@
 # EzyAPI - Dashboard
 
 ## 🌟 **Apa Itu EzyAPI?**
+
 EzyAPI adalah platform API yang mudah digunakan dengan pendekatan yang santai namun tetap fungsional. Dibangun dengan teknologi modern, EzyAPI bertujuan untuk menyederhanakan interaksi dengan model AI canggih seperti Claude, GPT, dan Gemini.
 
-> Catatan: API ini masih dalam tahap pengembangan karena, ya... adminnya sedang *mager* untuk ngoding. Jadi, harap nikmati humor placeholder kami sambil menunggu pembaruan. 😅
+> Catatan: API ini masih dalam tahap pengembangan karena, ya... adminnya sedang _mager_ untuk ngoding. Jadi, harap nikmati humor placeholder kami sambil menunggu pembaruan. 😅
 
 ---
 
 ## 🚀 **Fitur**
+
 - [x] **Endpoint Model AI**: Menyediakan rute spesifik untuk berbagai model AI, seperti:
   - [x] Claude-3-Haiku
   - [x] GPT-4o-Mini
@@ -30,27 +32,34 @@ EzyAPI adalah platform API yang mudah digunakan dengan pendekatan yang santai na
 ---
 
 ## 🛠️ **Teknologi yang Digunakan**
+
 ### **Frontend**
-- **Next.js 14**  
-- **Typescript**  
-- **TailwindCSS**  
+
+- **Next.js 14**
+- **Typescript**
+- **TailwindCSS**
 
 ### **Backend**
-- **DenoJS**  
-- **HonoJS**  
-- **Xata ORM**  
+
+- **DenoJS**
+- **HonoJS**
+- **Xata ORM**
 - **Typescript**
 
 ---
 
 ## 📚 **Cara Menggunakan EzyAPI?**
+
 ### Base URL:
+
 ```
-https://api.sideid.tech/api/v1/
+https://api.side.my.id/api/v1/
 ```
 
 ### Endpoints:
+
 #### Model AI
+
 - Claude-3-Haiku: `/v1/ai/claude-3-haiku`
 - GPT-4o-Mini: `/v1/ai/gpt-4o-mini`
 - GPT-4o: `/v1/ai/gpt-4o`
@@ -59,8 +68,10 @@ https://api.sideid.tech/api/v1/
 ---
 
 ## 🚧 **Status Pengembangan**
+
 ### Mengapa EzyAPI belum sepenuhnya berfungsi?
-- **Alasan #1**: Admin sedang dalam fase *mager* (malassss gerak). 🛋️
+
+- **Alasan #1**: Admin sedang dalam fase _mager_ (malassss gerak). 🛋️
 - **Alasan #2**: Menunda dengan kreatif adalah seni. 🎨
 
 Mohon bersabar karena kami perlahan namun pasti mengerjakan EzyAPI agar menjadi platform API paling keren yang pernah Anda gunakan. Sementara itu, nikmati saja alasan malas kami. 😜
@@ -68,14 +79,16 @@ Mohon bersabar karena kami perlahan namun pasti mengerjakan EzyAPI agar menjadi 
 ---
 
 ## 🛡️ **Lisensi**
+
 Proyek ini dilisensikan di bawah MIT License. Silakan fork, kontribusi, atau sekadar melihat-lihat kode sambil menunggu pembaruan.
 
 ---
 
 ## 💌 **Kontak**
+
 Untuk pertanyaan, saran, atau sekadar menyapa:
+
 - **Email**: gd6037036@gmail.com
-- **Instagram**: [@side__id](https://www.instagram.com/side__id)
+- **Instagram**: [@side\_\_id](https://www.instagram.com/side__id)
 
 Tetap ikuti pembaruan, dan ingat: ngoding itu menyenangkan saat Anda tidak malas! 😎
-
