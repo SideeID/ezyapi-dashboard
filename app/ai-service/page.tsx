@@ -17,64 +17,72 @@ import {
 
 const aiEndpoints = [
   {
+    title: 'Blackbox',
+    endpoint: 'api.side.my.id/v1/ai/blackbox',
+    method: 'POST',
+    category: 'Blackbox',
+    active: true,
+    supportsMedia: true,
+  },
+  {
     title: 'Claude 3 Haiku',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3-haiku',
+    endpoint: 'api.side.my.id/v1/ai/claude-3-haiku',
     method: 'POST',
     category: 'Claude',
     active: true,
   },
   {
     title: 'Claude 3.5 Haiku',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3.5-haiku',
+    endpoint: 'api.side.my.id/v1/ai/claude-3.5-haiku',
     method: 'POST',
     category: 'Claude',
     active: true,
   },
   {
     title: 'Claude 3 Sonnet',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3-sonnet',
+    endpoint: 'api.side.my.id/v1/ai/claude-3-sonnet',
     method: 'POST',
     category: 'Claude',
     active: true,
   },
   {
     title: 'Claude 3.5 Sonnet',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3.5-sonnet',
+    endpoint: 'api.side.my.id/v1/ai/claude-3.5-sonnet',
     method: 'POST',
     category: 'Claude',
     active: true,
   },
   {
     title: 'Claude 3 Opus',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3-opus',
+    endpoint: 'api.side.my.id/v1/ai/claude-3-opus',
     method: 'POST',
     category: 'Claude',
     active: false,
   },
   {
     title: 'GPT 4o Mini',
-    endpoint: 'api.sideid.tech/v1/ai/gpt-4o-mini',
+    endpoint: 'api.side.my.id/v1/ai/gpt-4o-mini',
     method: 'POST',
     category: 'GPT',
     active: true,
   },
   {
     title: 'GPT 4o',
-    endpoint: 'api.sideid.tech/v1/ai/gpt-4o',
+    endpoint: 'api.side.my.id/v1/ai/gpt-4o',
     method: 'POST',
     category: 'GPT',
     active: true,
   },
   {
     title: 'Gemini 1.5 Pro',
-    endpoint: 'api.sideid.tech/v1/ai/gemini-1.5-pro',
+    endpoint: 'api.side.my.id/v1/ai/gemini-1.5-pro',
     method: 'POST',
     category: 'Gemini',
     active: true,
   },
   {
     title: 'Gemini 1.5 Flash',
-    endpoint: 'api.sideid.tech/v1/ai/gemini-1.5-flash',
+    endpoint: 'api.side.my.id/v1/ai/gemini-1.5-flash',
     method: 'POST',
     category: 'Gemini',
     active: true,
@@ -92,6 +100,7 @@ const defaultInputBody = {
       content: 'Halo, apa kabar, kamu siapa?',
     },
   ],
+  media: '',
 };
 
 export default function AIServicePage() {
@@ -108,12 +117,16 @@ export default function AIServicePage() {
   const handleTest = async () => {
     setIsLoading(true);
     try {
+      const bodyData = JSON.parse(inputBody);
+      if (!selectedEndpoint.supportsMedia) {
+        delete bodyData.media;
+      }
       const response = await fetch(`https://${selectedEndpoint.endpoint}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: inputBody,
+        body: JSON.stringify(bodyData),
       });
       const data = await response.json();
       setResult(JSON.stringify(data, null, 2));
@@ -204,7 +217,7 @@ export default function AIServicePage() {
               <p className='text-sm text-muted-foreground mb-2'>
                 Endpoint: {selectedEndpoint.endpoint}
               </p>
-              <div className='flex items-center gap-2'>
+              <div className='flex items-center gap-2 mb-2'>
                 <Badge>{selectedEndpoint.method}</Badge>
                 <Badge
                   variant={selectedEndpoint.active ? 'default' : 'secondary'}
@@ -212,6 +225,13 @@ export default function AIServicePage() {
                   {selectedEndpoint.active ? 'Active' : 'Inactive'}
                 </Badge>
               </div>
+              {selectedEndpoint.supportsMedia && (
+                <p className='text-sm text-muted-foreground'>
+                  Akses model blackbox dengan dukungan membaca: teks, pdf,
+                  excel, gambar, video dan media lain. <br />
+                  Model ini juga mendukung websearch untuk informasi terbaru.
+                </p>
+              )}
             </div>
             <div className='space-y-4'>
               <div>
@@ -240,6 +260,28 @@ export default function AIServicePage() {
                   </Button>
                 </div>
               </div>
+              {selectedEndpoint.supportsMedia && (
+                <div>
+                  <label
+                    htmlFor='media-url'
+                    className='block text-sm font-medium mb-1'
+                  >
+                    Media URL (optional)
+                  </label>
+                  <input
+                    id='media-url'
+                    type='text'
+                    value={JSON.parse(inputBody).media || ''}
+                    onChange={(e) => {
+                      const updatedInputBody = JSON.parse(inputBody);
+                      updatedInputBody.media = e.target.value;
+                      setInputBody(JSON.stringify(updatedInputBody, null, 2));
+                    }}
+                    placeholder='Enter media URL'
+                    className='w-full p-2 border rounded-md'
+                  />
+                </div>
+              )}
               <Button
                 onClick={handleTest}
                 disabled={isLoading || !selectedEndpoint.active}
