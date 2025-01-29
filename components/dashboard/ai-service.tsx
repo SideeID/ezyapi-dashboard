@@ -9,29 +9,34 @@ import { Textarea } from '@/components/ui/textarea';
 const aiEndpoints = [
   {
     title: 'Claude 3 Haiku',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3-haiku',
+    endpoint: 'api.side.my.id/v1/ai/claude-3-haiku',
     method: 'POST',
   },
   {
     title: 'Claude 3.5 Haiku',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3.5-haiku',
+    endpoint: 'api.side.my.id/v1/ai/claude-3.5-haiku',
     method: 'POST',
   },
   {
     title: 'Claude 3 Sonnet',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3-sonnet',
+    endpoint: 'api.side.my.id/v1/ai/claude-3-sonnet',
     method: 'POST',
   },
   {
     title: 'Claude 3.5 Sonnet',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3.5-sonnet',
+    endpoint: 'api.side.my.id/v1/ai/claude-3.5-sonnet',
     method: 'POST',
   },
   {
     title: 'Claude 3 Opus',
-    endpoint: 'api.sideid.tech/v1/ai/claude-3-opus',
+    endpoint: 'api.side.my.id/v1/ai/claude-3-opus',
     method: 'POST',
   },
+  {
+    title: 'Blackbox',
+    endpoint: 'api.side.my.id/v1/ai/blackbox',
+    method: 'POST',
+  }
 ];
 
 export const AIService = () => {
