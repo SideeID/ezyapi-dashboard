@@ -2,6 +2,7 @@ import { DashboardStats } from '@/components/dashboard/stats-cards';
 import { ServicesInfo } from '@/components/dashboard/services-info';
 import { HeaderSection } from '@/components/dashboard/header-section';
 import Script from 'next/script';
+import Footer from '@/components/dashboard/footer';
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
         <HeaderSection />
         <DashboardStats />
         <ServicesInfo />
+        <Footer />
       </div>
     </main>
   );
