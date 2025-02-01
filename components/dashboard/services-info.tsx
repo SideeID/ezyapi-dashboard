@@ -29,8 +29,8 @@ export const ServicesInfo = () => {
       title: 'Downloader Universal',
       description: 'Download media dari banyak platform dengan mudah!',
       icon: <CloudDownload className='h-6 w-6 text-blue-500' />,
-      href: '#',
-      locked: true,
+      href: '/downloader',
+      locked: false,
       color: 'from-blue-400 to-purple-500',
     },
     {
@@ -44,33 +44,33 @@ export const ServicesInfo = () => {
   ];
 
   return (
-    <div className='flex flex-col gap-8 p-6 bg-gradient-to-br from-gray-900 to-gray-800 rounded-xl'>
+    <div className='flex flex-col gap-8 bg-gradient-to-br from-white-50 to-white rounded-xl'>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <Card className='border-0 rounded-xl shadow-xl bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg'>
+        <Card className='border border-white-100 rounded-xl shadow-lg bg-white'>
           <CardHeader>
-            <CardTitle className='text-xl font-bold text-white flex items-center gap-2'>
-              <Server className='h-6 w-6 text-blue-400' />
+            <CardTitle className='text-xl font-bold text-white-800 flex items-center gap-2'>
+              <Server className='h-6 w-6 text-blue-600' />
               Base API
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className='flex items-center gap-4'>
               <Select defaultValue='main'>
-                <SelectTrigger className='w-full border-0 rounded-md p-2 bg-white bg-opacity-20 text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300'>
+                <SelectTrigger className='w-full border border-white-200 rounded-md p-2 bg-white text-white-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300'>
                   <SelectValue placeholder='Pilih server' />
                 </SelectTrigger>
-                <SelectContent className='border-0 rounded-md shadow-xl bg-gray-800 text-white'>
-                  <SelectItem value='main' className='p-2 hover:bg-gray-700'>
+                <SelectContent className='border border-white-100 rounded-md shadow-lg bg-white text-white-800'>
+                  <SelectItem value='main' className='p-2 hover:bg-white-50'>
                     https://api.side.my.id - Main Server
                   </SelectItem>
                   <SelectItem
                     value='backup'
                     disabled
-                    className='p-2 text-gray-400 cursor-not-allowed'
+                    className='p-2 text-white-400 cursor-not-allowed'
                   >
                     https://backup.sideid.tech - Backup Server
                   </SelectItem>
@@ -97,50 +97,52 @@ export const ServicesInfo = () => {
                 service.locked ? 'cursor-not-allowed' : 'cursor-pointer'
               }
             >
-              <Card
-                className={`border-0 rounded-xl shadow-xl h-full overflow-hidden group transition-all duration-300 ${
+                <Card
+                className={`border-0 rounded-xl shadow-lg h-full overflow-hidden group transition-all duration-300 ${
                   service.locked
-                    ? 'bg-gray-800 bg-opacity-50'
-                    : 'bg-white bg-opacity-10'
-                } backdrop-filter backdrop-blur-lg hover:shadow-2xl hover:scale-105`}
-              >
-                <CardHeader className='flex items-center gap-2 relative p-6'>
+                  ? 'bg-gray-50/80'
+                  : 'bg-white'
+                } hover:shadow-2xl hover:scale-105 transform perspective-1000`}
+                >
+                <CardHeader className='flex items-center gap-3 relative p-6 backdrop-blur-sm'>
                   <div
-                    className={`absolute inset-0 bg-gradient-to-r ${service.color} opacity-0 group-hover:opacity-20 transition-opacity duration-300`}
+                  className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-15 transition-all duration-500 ease-out`}
                   />
+                  <div className='relative z-10 p-2 rounded-lg bg-white/90 shadow-sm'>
                   {service.icon}
-                  <CardTitle className='text-lg font-bold text-white'>
-                    {service.title}
+                  </div>
+                  <CardTitle className='text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-800 to-gray-600'>
+                  {service.title}
                   </CardTitle>
                   {service.locked && (
-                    <div className='absolute top-2 right-2 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full shadow-lg transform rotate-3'>
-                      Coming Soon
-                    </div>
+                  <div className='absolute top-3 right-3 bg-gradient-to-r from-amber-200 to-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg transform rotate-2 backdrop-blur-sm'>
+                    Coming Soon
+                  </div>
                   )}
                 </CardHeader>
                 <CardContent className='relative z-10 p-6'>
-                  <p className='text-sm text-gray-300'>{service.description}</p>
+                  <p className='text-sm text-gray-600 leading-relaxed'>{service.description}</p>
                   {service.locked && (
-                    <div className='mt-4 flex items-center justify-center'>
-                      <Lock className='h-5 w-5 text-gray-400' />
-                    </div>
+                  <div className='mt-4 flex items-center justify-center opacity-60'>
+                    <Lock className='h-5 w-5 text-gray-400' />
+                  </div>
                   )}
                 </CardContent>
                 <AnimatePresence>
                   {hoveredIndex === index && !service.locked && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 20 }}
-                      className='absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent'
-                    >
-                      <p className='text-white text-sm font-medium'>
-                        Click to explore
-                      </p>
-                    </motion.div>
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 20 }}
+                    className='absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-white/80 via-white/50 to-transparent backdrop-blur-[2px]'
+                  >
+                    <p className='text-gray-700 text-sm font-medium text-center'>
+                    Click to explore →
+                    </p>
+                  </motion.div>
                   )}
                 </AnimatePresence>
-              </Card>
+                </Card>
             </Link>
           </motion.div>
         ))}
