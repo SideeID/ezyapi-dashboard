@@ -14,6 +14,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import Footer from '@/components/dashboard/footer';
 
 const aiEndpoints = [
   {
@@ -310,6 +311,7 @@ export default function AIServicePage() {
           </TabsContent>
         ))}
       </Tabs>
+      <Footer />
     </div>
   );
 }
