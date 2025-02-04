@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { ArrowLeft, Copy, Cpu, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Copy, Cpu, ChevronDown, Loader } from 'lucide-react';
 import Link from 'next/link';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
@@ -88,6 +88,32 @@ const aiEndpoints = [
     category: 'Gemini',
     active: true,
   },
+  {
+    title: 'Flux Image Generation',
+    endpoint: 'api.side.my.id/v1/ai/flux',
+    method: 'POST',
+    category: 'Tools',
+    active: true,
+    defaultBody: {
+      prompt:
+        'programmer ganteng yang suka main game, dan suka makan mie ayam',
+    },
+  },
+  {
+    title: 'Logo Generator',
+    endpoint: 'api.side.my.id/v1/ai/logo',
+    method: 'POST',
+    category: 'Tools',
+    active: true,
+    defaultBody: {
+      prompt: "Tech startup logo with the name 'NeoSide' in a Modern style",
+      style: 'Modern',
+      iconStyle: 'Abstract',
+      shape: 'Rectangular',
+      color: 'Blue',
+      font: 'Handwritten',
+    },
+  },
 ];
 
 const defaultInputBody = {
@@ -109,9 +135,14 @@ export default function AIServicePage() {
   const [selectedEndpoint, setSelectedEndpoint] = useState(
     aiEndpoints.find((endpoint) => endpoint.active) || aiEndpoints[0],
   );
-  const [inputBody, setInputBody] = useState(
-    JSON.stringify(defaultInputBody, null, 2),
+  const [inputBody, setInputBody] = useState(() =>
+    JSON.stringify(selectedEndpoint.defaultBody || defaultInputBody, null, 2),
   );
+  useEffect(() => {
+    setInputBody(
+      JSON.stringify(selectedEndpoint.defaultBody || defaultInputBody, null, 2),
+    );
+  }, [selectedEndpoint]);
   const [result, setResult] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -283,12 +314,20 @@ export default function AIServicePage() {
                   />
                 </div>
               )}
-              <Button
+                <Button
                 onClick={handleTest}
                 disabled={isLoading || !selectedEndpoint.active}
-              >
-                {isLoading ? 'Testing...' : 'Test Endpoint'}
-              </Button>
+                className="gap-2"
+                >
+                {isLoading ? (
+                  <>
+                  <Loader className="h-4 w-4 animate-spin" />
+                  Testing...
+                  </>
+                ) : (
+                  'Test Endpoint'
+                )}
+                </Button>
               {result && (
                 <div>
                   <h3 className='text-lg font-medium mb-2'>Result:</h3>
