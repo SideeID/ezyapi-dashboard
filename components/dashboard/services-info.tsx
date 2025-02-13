@@ -1,3 +1,4 @@
+// components\dashboard\services-info.tsx
 'use client';
 
 import { useState } from 'react';
@@ -37,8 +38,8 @@ export const ServicesInfo = () => {
       title: 'Media Uploader',
       description: 'Upload dan simpan media dengan efisien!',
       icon: <CloudUpload className='h-6 w-6 text-purple-500' />,
-      href: '#',
-      locked: true,
+      href: '/media-uploader',
+      locked: false,
       color: 'from-purple-400 to-pink-500',
     },
   ];

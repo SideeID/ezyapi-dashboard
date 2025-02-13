@@ -95,8 +95,7 @@ const aiEndpoints = [
     category: 'Tools',
     active: true,
     defaultBody: {
-      prompt:
-        'programmer ganteng yang suka main game, dan suka makan mie ayam',
+      prompt: 'programmer ganteng yang suka main game, dan suka makan mie ayam',
     },
   },
   {
@@ -112,6 +111,16 @@ const aiEndpoints = [
       shape: 'Rectangular',
       color: 'Blue',
       font: 'Handwritten',
+    },
+  },
+  {
+    title: 'AI Detector',
+    endpoint: 'api.side.my.id/v1/ai/ai-detector',
+    method: 'POST',
+    category: 'Tools',
+    active: true,
+    defaultBody: {
+      text: 'Jokowi adalah nama panggilan untuk Joko Widodo, yang merupakan Presiden Republik Indonesia saat ini. Dia menjabat sebagai Presiden Indonesia sejak tahun 2014. Sebelum menjadi presiden, Jokowi dikenal sebagai Gubernur DKI Jakarta dan juga sebagai Walikota Solo. Dia terkenal dengan gaya kepemimpinannya yang sederhana dan dekat dengan rakyat.',
     },
   },
 ];
